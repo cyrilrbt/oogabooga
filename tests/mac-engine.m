@@ -117,6 +117,7 @@ static BOOL slowStarted;
     if([path isEqual:@"/button-styles"]) html=@"<title>Button styles</title><form action='/form-result' method=get><input name=query value='CSS button'><input id=plainbutton type=submit value='Plain'><input id=flatbutton type=submit name=go value='Styled' style='background:#123456;color:white;border:2px solid red;border-radius:8px;padding:8px 20px;width:200px;height:50px'><input id=clearbutton type=submit value='Clear' style='border:none;background:transparent;padding:0'></form>";
     if([path isEqual:@"/intrinsic-cache"]) html=@"<title>Intrinsic cache</title><style>body{margin:0;font:16px Arial}.row{display:flex;width:600px}.nowrap{white-space:nowrap}</style><div class=row><span id=metricnormal>café words 🌐</span><span id=metricnowrap class=nowrap>café words 🌐</span></div>";
     if([path isEqual:@"/hover-scroll"]) html=@"<title>Hover scroll scheduling</title><style>body{margin:0}a:hover{color:red}div{height:1800px}</style><a id=hoverlink href=/next>Hover link</a><div>Scrollable content</div>";
+    if([path isEqual:@"/positioned-separators"]) html=[[NSString stringWithContentsOfFile:@"tests/fixtures/compat-positioned.html" encoding:NSUTF8StringEncoding error:NULL] stringByReplacingOccurrencesOfString:@"</style>" withString:@"</style><div id=prefix style='height:20px'>Prefix</div>"];
     if([path isEqual:@"/positioned-editor"]) html=@"<title>Positioned editor</title><style>body{margin:0}form{position:absolute;top:400px;left:50px;width:300px;height:50px}input{width:280px;height:38px}</style><form><input id=positionededitor name=q></form>";
     if([path isEqual:@"/input-editor-box"]) html=@"<title>Input editor geometry</title><style>body{margin:0;background:white}.searchbox{position:relative;box-sizing:border-box;width:500px;max-width:100%;height:50px;padding:0 60px 0 10px;border:1px solid gray}.searchbox input{display:block;width:100%;height:48px;padding:0;border:none;background:transparent;font:16px Arial}</style><form id=searchbox class=searchbox><input id=csseditor name=q value='A long editable search value'></form><input id=paddededitor value='Padding' style='width:300px;height:50px;padding:6px 20px;border:2px solid blue'>";
     if([path isEqual:@"/input-borders"]) html=@"<title>Input borders</title><style>body{background:white}input{width:300px;height:30px}</style><input id=defaultborder value='Editable café'><input id=noborder style='border:none' value='No outline'><input id=customborder style='border:2px solid red;border-radius:0' value='Red outline'><input id=roundborder style='border:1px solid blue;border-radius:50%' value='Rounded'>";
@@ -643,6 +644,11 @@ int main(void) {
         assert(engine_profile_counts[7]==1); // final hover style still applied after settling
         NSLog(@"PASS: hover restyles stay off the scrolling path and apply after settling");
         engine_profile_enabled=0;
+        navigate(@"/positioned-separators");waitFor(^BOOL{return [window.title hasPrefix:@"Compatibility: absolute and fixed boxes — Assembly"]&&[status.stringValue containsString:@"ready."];});
+        NSRect positionedParent=paintRect(@"parent"),followingBlock=paintRect(@"after");
+        assert(fabs(positionedParent.origin.y-20)<1 && fabs(positionedParent.size.height-100)<1);
+        assert(fabs(followingBlock.origin.y-NSMaxY(positionedParent))<1 && fabs(followingBlock.size.width-100)<1 && fabs(followingBlock.size.height-10)<1);
+        mac_engine_refresh();assert(NSEqualRects(followingBlock,paintRect(@"after")));
         navigate(@"/positioned-editor");waitFor(^BOOL{return [window.title hasPrefix:@"Positioned editor — Assembly"]&&[status.stringValue containsString:@"ready."];});
         NSTextField *positionedEditor=control(@"positionededitor");assert(positionedEditor);
         NSRect positionedFrame=[positionedEditor convertRect:positionedEditor.bounds toView:text];

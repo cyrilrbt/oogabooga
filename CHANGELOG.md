@@ -28,6 +28,10 @@ behavior changes, and fixes. Historical entries summarize the repository history
 
 ### Fixed
 
+- Preserved enclosing block paragraph boundaries around macOS positioned
+  elements, restoring following empty block backgrounds and the absolute/fixed
+  compatibility reference check.
+
 - Reduced macOS initial-page rendering cost by caching exact text/font intrinsic
   measurements across resource updates. Added shared assembly selector rejection
   keys to skip unrelated CSS rules on both platforms.

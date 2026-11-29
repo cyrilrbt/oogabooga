@@ -1,0 +1,23 @@
+export anchor PositionedParagraphs:
+    responsibility:
+        Keep paragraph boundaries in the macOS text layout around absolute and
+        fixed boxes.
+
+    state:
+        The parent text storage owns the paragraph separators. The atomic record
+        gives the start and length of a box in the parent text. Child text
+        storage holds the original text of the box.
+
+    operation:
+        Replace the paragraph separators in an absolute or fixed box with
+        zero-width spaces. Skip inline and inline-block ancestors when you look
+        for the enclosing block. Keep the last separator if the box and the
+        enclosing block end at the same UTF-16 index. Apply the replacement to
+        separators that end only the document or body. End the atomic range
+        before the separator that stays in the parent text. Keep the UTF-16
+        indices and the child text the same.
+
+    verification:
+        Check the geometry of the empty block after the enclosing block in the
+        macOS engine test. Refresh the layout. Check that the geometry stays the
+        same. Run the absolute and fixed box compatibility check.

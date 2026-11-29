@@ -1,5 +1,13 @@
 # Repository Guidelines
 
+## Piton Specifications
+
+- Read `spec/index.pi` and `spec/SpecificationWorkflow.pi` before you change the repository.
+- Record each relevant finding in the specification for the object that owns the behavior. Use one anchor per `.pi` specification file. Link new anchors from the project index or an anchor it can reach.
+- Write or update the behavior specification and the refactor specification for each change. Give the object responsibility, state, operations, and contracts. In the refactor specification, give the current structure, target structure, preserved behavior, steps, and checks. Give the reason if no refactor is necessary.
+- Use the [ASD-STE100 writing rules and dictionary](https://www.asd-ste100.org/about_STE.html). Review the prose and compare the specifications with the code and test results.
+- Run `piton check`, `piton format --check`, and `piton build` before you finish. Read the generated Markdown under `build/spec/`.
+
 ## Project Structure & Architecture
 
 - `src/core.s` implements the macOS ARM64 entry point and SQLite storage; `src/Browser.m` bridges AppKit and WebKit.

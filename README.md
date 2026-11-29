@@ -35,6 +35,20 @@ Replace `VERSION` with the version in the downloaded filename. Install Flatpak t
 
 Builds generate macOS bundle versions and Flatpak release metadata from this file; AppStream release dates use the UTC build date. Generated metadata lives in `build/metadata/`, and the files in `assets/` are templates. Linux packages also include the `VERSION` file. GitHub release titles include the version, and each push gets a unique tag such as `v0.2.0+build.RUN_ID.ATTEMPT`; download filenames include the stable version from `VERSION`. The latest-release page always points to the newest successful build.
 
+## Specifications
+
+Install the [Piton CLI](https://piton-lang.org/getting-started/). Run these commands from the repository root:
+
+```sh
+piton check
+piton format --check
+piton build
+```
+
+Edit the Piton sources under `spec/`. Start at [spec/index.pi](spec/index.pi). Open `build/spec/index.md` to read the generated Markdown. See [AGENTS.md](AGENTS.md) for the specification and refactor workflow.
+
+`piton build` also uses Belay to generate the Codex references and the Piton fluency skill. Run `piton belay slice --adapter codex SpecificationWorkflow` for the workflow and its reference links.
+
 ## Build and run
 
 ### Linux

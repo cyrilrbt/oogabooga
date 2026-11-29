@@ -1,0 +1,28 @@
+from ./PositionedParagraphs import PositionedParagraphs
+
+export anchor PositionedParagraphRefactor:
+    subject:
+        @{PositionedParagraphs}
+
+    currentStructure:
+        The atomic builder prepares the parent text and the child text. The
+        paragraph routine changes separators in the parent text.
+
+    proposedStructure:
+        Let the paragraph routine identify the shared separator and set the
+        atomic range. Use the document tree and the UTF-16 map to identify the
+        shared separator.
+
+    steps:
+        - Pass the document and UTF-16 layout to the paragraph routine.
+        - Find the enclosing block and compare its end with the end of the
+            positioned box.
+        - Keep the shared separator and remove it from the atomic range.
+
+    preservedBehavior:
+        Keep the child text and UTF-16 indices the same. Continue to replace the
+        separators inside the positioned box.
+
+    verification:
+        Run the macOS engine test and the absolute and fixed box compatibility
+        check.

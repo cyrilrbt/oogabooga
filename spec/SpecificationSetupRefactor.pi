@@ -1,0 +1,30 @@
+from ./SpecificationWorkflow import SpecificationWorkflow
+
+export anchor SpecificationSetupRefactor:
+    subject:
+        @{SpecificationWorkflow}
+
+    currentStructure:
+        The repository guide gives the build and test procedure. The browser
+        build scripts build and test the browser. The Markdown renderer writes
+        the specification reference.
+
+    targetStructure:
+        Keep the workflow in the repository guide and the linked Piton
+        specifications. Configure Piton to write Markdown to build/spec. Use the
+        Belay adapter for Codex to write agent reference files and the fluency
+        skill.
+
+    steps:
+        - Add the Piton configuration and the project index.
+        - Link the workflow and the first browser specifications from the index.
+        - Add the Piton commands to the repository guide and the README.
+        - Register the Belay configuration with src as the code root.
+
+    preservedBehavior:
+        Use the existing browser build and test commands.
+
+    verification:
+        Check the Piton files and build the Markdown. Check the links from the
+        project index. Check the Codex paths in the Belay build plan and the
+        workflow slice.

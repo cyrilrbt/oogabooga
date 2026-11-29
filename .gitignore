@@ -10,3 +10,7 @@ build/
 flatpak-build/
 flatpak-repo/
 *.flatpak
+
+/.piton/manifest.json
+/.agents/skills/piton-fluency/
+/.codex/reference/

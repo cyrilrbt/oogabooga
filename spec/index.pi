@@ -1,0 +1,16 @@
+from ./SpecificationSetupRefactor import SpecificationSetupRefactor
+from ./SpecificationWorkflow import SpecificationWorkflow
+from ./macos/PositionedParagraphRefactor import PositionedParagraphRefactor
+from ./macos/PositionedParagraphs import PositionedParagraphs
+
+export anchor Oogabooga:
+    description:
+        Oogabooga is a browser for macOS and Linux.
+
+    workflow:
+        Use @{SpecificationWorkflow} for repository work.
+
+    specifications:
+        - @{SpecificationSetupRefactor}
+        - @{PositionedParagraphs}
+        - @{PositionedParagraphRefactor}

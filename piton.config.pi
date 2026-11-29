@@ -1,0 +1,16 @@
+use @piton/config
+use @piton/belay
+from @piton/belay import CodexAdapter
+
+belay-config OogaboogaBelay:
+    codeRoot: ./src
+    adapters:
+        - {CodexAdapter}
+
+export piton-config Project:
+    root: ./spec
+    entry: ./spec/index.pi
+    output: ./build/spec
+    renderer: markdown
+    plugins:
+        - {OogaboogaBelay}

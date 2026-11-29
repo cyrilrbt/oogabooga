@@ -1,0 +1,55 @@
+export anchor SpecificationWorkflow:
+    responsibility:
+        Keep the Piton specifications current when you work in this repository.
+
+    input:
+        Use the task, the source files you examine, and the results you can
+        verify.
+
+    state:
+        The Piton sources hold the specifications. The project configuration
+        selects the Belay adapter for Codex.
+
+    operations:
+        - Record each finding that affects behavior, design, tests, or
+            maintenance.
+        - Find the anchor that owns the subject. Update that anchor or add a
+            file for a new subject.
+        - Write or update the behavior and refactor specifications for each
+            change.
+        - Read the specifications again after you change the code. Correct any
+            differences.
+
+    model:
+        Describe each subject as an object with one responsibility. Identify the
+        state the object owns and the operations it provides. Give the inputs,
+        results, and conditions for each operation where applicable. Use anchor
+        references to show how objects work together. Use the object model to
+        describe assembly routines and their records.
+
+    refactor:
+        Record the current structure, the proposed structure, and the reason for
+        the change. Identify the behavior and interfaces that must stay the
+        same. Give the order of the changes and the checks for each step. Record
+        the reason if there is no refactor to do.
+
+    writing:
+        Use the ASD-STE100 writing rules and dictionary. Use approved words with
+        their approved meanings. Use project terms for technical names. Use the
+        same term for the same object. Use short sentences and the active voice.
+        Give one instruction in each sentence.
+
+    verification:
+        - Put one anchor in each specification file.
+        - Add a reference from an anchor that the project index can reach.
+        - Run piton check, piton format --check, and piton build.
+        - Read the generated Markdown in build/spec.
+        - Run `piton belay slice --adapter codex SpecificationWorkflow` to check
+            the Codex reference.
+        - Review the prose and compare the specification with the code and test
+            results.
+
+    output:
+        Piton writes the Markdown reference to build/spec. Belay writes the
+        Codex reference to .codex/reference. Belay writes the Piton fluency
+        skill to .agents/skills/piton-fluency.

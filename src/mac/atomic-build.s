@@ -451,6 +451,8 @@ Lat_build_alignment_done:
     MSG addAttribute
     mov x0, x24
     mov x1, x28
+    mov x2, x19
+    mov x3, x20
     bl _mac_atomic_flatten_parent
     ldr x0, [sp, #80]
     MSG release
